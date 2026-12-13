@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Modern Cybersecurity Dashboard LinkGuard Colors -->
+    <color name="bg_cyber">#F4F7FB</color>
+    <color name="card_cyber">#FFFFFF</color>
+    <color name="card_stroke_cyber">#D8E2EF</color>
+    <color name="secondary_cyber">#D8E2EF</color>
+    <color name="primary_cyber">#1769AA</color>
+    <color name="cyan_cyber">#087EAA</color>
+    <color name="text_primary_cyber">#172B43</color>
+    <color name="text_secondary_cyber">#5C6D80</color>
+
+    <!-- Risk Level Colors -->
+    <color name="risk_low">#21864A</color>
+    <color name="risk_low_bg">#E4F5EA</color>
+    <color name="risk_medium">#B86B00</color>
+    <color name="risk_medium_bg">#FFF1D8</color>
+    <color name="risk_high">#C62828</color>
+    <color name="risk_high_bg">#FCE8E7</color>
+
+    <!-- Form & Element Accents -->
+    <color name="input_bg">#F0F4F8</color>
+    <color name="input_stroke">#D8E2EF</color>
+
+    <!-- Legacy Compatibility Aliases -->
+    <color name="cyan_accent">#087EAA</color>
+    <color name="electric_blue">#1769AA</color>
+    <color name="text_secondary">#5C6D80</color>
+    <color name="text_white">#172B43</color>
+    <color name="navy_background">#F4F7FB</color>
+    <color name="navy_background_end">#EAF0F7</color>
+    <color name="navy_surface">#FFFFFF</color>
+    <color name="navy_surface_stroke">#D8E2EF</color>
+    <color name="coral_red">#C62828</color>
+    <color name="coral_red_dark">#A51E1E</color>
+    <color name="log_background">#F0F4F8</color>
+</resources>

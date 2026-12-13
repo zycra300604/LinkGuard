@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LinkGuard</string>
+    <string name="app_subtitle">Analisis Risiko Tautan &amp; Phishing</string>
+    <string name="title_dashboard">Cybersecurity Dashboard</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_profile">Profil</string>
+    <string name="menu_account">Pengaturan akun</string>
+    <string name="menu_edit_name">Ganti nama</string>
+    <string name="menu_change_email">Ganti email</string>
+    <string name="menu_change_password">Ganti password</string>
+    <string name="menu_theme">Mode tampilan</string>
+    <string name="menu_logout">Logout</string>
+
+    <!-- Auth -->
+    <string name="title_login">Masuk ke LinkGuard</string>
+    <string name="title_register">Daftar Akun Baru</string>
+    <string name="label_name">Nama Lengkap</string>
+    <string name="label_email">Alamat Email</string>
+    <string name="label_password">Kata Sandi</string>
+    <string name="label_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="btn_login">MASUK</string>
+    <string name="btn_register">DAFTAR AKUN</string>
+    <string name="prompt_no_account">Belum punya akun? Daftar sekarang</string>
+    <string name="prompt_have_account">Sudah punya akun? Masuk disini</string>
+
+    <!-- Dashboard & Scan -->
+    <string name="greeting_user">Halo, %1$s</string>
+    <string name="greeting_subtitle">Lindungi perangkat Anda dari tautan mencurigakan.</string>
+    <string name="stat_total_scans">Total Pemeriksaan</string>
+    <string name="stat_low_risk">Risiko Rendah</string>
+    <string name="stat_med_risk">Risiko Sedang</string>
+    <string name="stat_high_risk">Risiko Tinggi</string>
+    <string name="label_url_input">Tempel atau ketik URL untuk diperiksa</string>
+    <string name="hint_url_input">https://example.com/login</string>
+    <string name="btn_analyze">ANALISIS TAUTAN</string>
+    <string name="title_recent_scans">Pemeriksaan Terbaru</string>
+    <string name="text_empty_history">Belum ada riwayat pemeriksaan.</string>
+
+    <!-- History & Filter -->
+    <string name="hint_search_history">Cari URL atau domain&#8230;</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_low">Rendah</string>
+    <string name="filter_medium">Sedang</string>
+    <string name="filter_high">Tinggi</string>
+
+    <!-- Detail Analysis -->
+    <string name="title_detail_analysis">Hasil Analisis Risiko</string>
+    <string name="label_target_url">Tautan Diperiksa</string>
+    <string name="label_domain_host">Domain / Host</string>
+    <string name="label_risk_score">Skor Risiko</string>
+    <string name="label_indicators">Indikator Terdeteksi</string>
+    <string name="label_note">Catatan Tambahan</string>
+    <string name="hint_note">Masukkan catatan untuk riwayat ini&#8230;</string>
+    <string name="btn_save_history">SIMPAN RIWAYAT</string>
+    <string name="btn_edit_note">Ubah Catatan</string>
+    <string name="btn_delete_scan">Hapus Data</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="dialog_delete_title">Hapus Riwayat?</string>
+    <string name="dialog_delete_msg">Apakah Anda yakin ingin menghapus data pemeriksaan untuk %1$s?</string>
+    <string name="dialog_edit_title">Ubah Catatan Pemeriksaan</string>
+    <string name="btn_yes_delete">YA, HAPUS</string>
+    <string name="btn_cancel">BATAL</string>
+    <string name="btn_save">SIMPAN</string>
+
+    <!-- Profile -->
+    <string name="title_profile">Profil Pengguna</string>
+    <string name="label_app_info">Informasi Aplikasi</string>
+    <string name="app_info_text">LinkGuard v1.0.0\nAplikasi Analisis Risiko Tautan Mencurigakan Berbasis Android.</string>
+    <string name="btn_logout">KELUAR (LOGOUT)</string>
+    <string name="profile_account_settings">Pengaturan Akun</string>
+    <string name="profile_edit_name">Edit nama pengguna</string>
+    <string name="profile_change_email">Ganti alamat email</string>
+    <string name="profile_change_password">Ganti kata sandi</string>
+    <string name="profile_theme">Tema aplikasi</string>
+    <string name="profile_enter_name">Masukkan nama baru</string>
+    <string name="profile_enter_email">Masukkan email baru</string>
+    <string name="profile_current_password">Kata sandi saat ini</string>
+    <string name="profile_new_password">Kata sandi baru</string>
+    <string name="profile_confirm_password">Konfirmasi kata sandi baru</string>
+    <string name="profile_theme_title">Pilih tema</string>
+    <string name="profile_theme_dark">Gelap</string>
+    <string name="profile_theme_light">Terang</string>
+    <string name="profile_theme_system">Ikuti sistem</string>
+    <string name="profile_email_verify_notice">Alamat email akun berhasil diperbarui.</string>
+    <string name="profile_name_updated">Nama berhasil diperbarui.</string>
+    <string name="profile_password_updated">Kata sandi berhasil diperbarui.</string>
+    <string name="profile_update_failed">Perubahan gagal disimpan.</string>
+    <string name="error_login_required">Silakan login kembali.</string>
+    <string name="error_invalid_email">Format email tidak valid.</string>
+    <string name="error_password_short">Kata sandi minimal 6 karakter.</string>
+    <string name="error_update_email">Gagal memproses perubahan email.</string>
+    <string name="error_update_password">Gagal mengubah kata sandi.</string>
+
+    <!-- Errors & Validation -->
+    <string name="error_email_required">Email tidak boleh kosong</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_password_required">Kata sandi tidak boleh kosong</string>
+    <string name="error_password_length">Kata sandi minimal 6 karakter</string>
+    <string name="error_password_mismatch">Konfirmasi kata sandi tidak cocok</string>
+    <string name="error_name_required">Nama lengkap wajib diisi</string>
+    <string name="error_url_required">URL tidak boleh kosong</string>
+    <string name="error_url_invalid">Format URL tidak valid</string>
+
+    <!-- Toasts -->
+    <string name="toast_login_success">Login berhasil!</string>
+    <string name="toast_register_success">Registrasi berhasil! Silakan masuk.</string>
+    <string name="toast_scan_saved">Pemeriksaan berhasil disimpan ke riwayat!</string>
+    <string name="toast_scan_updated">Catatan berhasil diperbarui!</string>
+    <string name="toast_scan_deleted">Pemeriksaan dihapus.</string>
+    <string name="toast_logged_out">Anda telah keluar.</string>
+
+    <!-- Placeholder (pengganti teks hard-coded di layout) -->
+    <string name="greeting_default">Halo, Pengguna</string>
+    <string name="stat_title">Statistik Risiko</string>
+    <string name="stat_zero">0</string>
+    <string name="score_placeholder">Skor Risiko: 0</string>
+    <string name="score_format">Skor Risiko: %1$d</string>
+    <string name="domain_placeholder">example.com</string>
+    <string name="profile_name_placeholder">Nama Pengguna</string>
+    <string name="profile_email_placeholder">user@example.com</string>
+    <string name="text_no_indicators">Tautan ini aman. Tidak ada indikator risiko yang terdeteksi.</string>
+    <string name="text_empty_search">Tidak ada hasil yang cocok dengan pencarian atau filter.</string>
+
+    <!-- Error, jaringan & Firebase -->
+    <string name="error_firebase_not_configured">Layanan akun belum dikonfigurasi (google-services.json belum dipasang).</string>
+    <string name="error_login_failed">Login gagal. Silakan coba lagi.</string>
+    <string name="error_register_failed">Registrasi gagal. Silakan coba lagi.</string>
+    <string name="error_invalid_credentials">Email atau kata sandi salah.</string>
+    <string name="error_user_exists">Email ini sudah terdaftar. Silakan masuk.</string>
+    <string name="error_network">Tidak ada koneksi internet. Periksa jaringan lalu coba lagi.</string>
+    <string name="error_load_failed">Gagal memuat data dari server. Menampilkan data di perangkat.</string>
+    <string name="error_save_failed">Gagal menyimpan.</string>
+    <string name="msg_saved_offline">Tidak ada koneksi. Data disimpan di perangkat dan akan disinkronkan saat online.</string>
+    <string name="btn_retry">COBA LAGI</string>
+
+    <!-- Notifikasi -->
+    <string name="notif_channel_name">Peringatan Keamanan LinkGuard</string>
+    <string name="notif_channel_desc">Notifikasi deteksi tautan berisiko tinggi dan phishing</string>
+    <string name="notif_title">⚠️ Tautan Berisiko Tinggi Terdeteksi!</string>
+    <string name="notif_text">Host \'%1$s\' memiliki skor risiko %2$d! Berhati-hatilah sebelum membuka link.</string>
+    <string name="notif_big_text">Peringatan Keamanan LinkGuard:\nTautan \'%1$s\' terindikasi berbahaya dengan skor risiko %2$d. Jangan memasukkan kata sandi atau data sensitif!</string>
+    <string name="toast_notif_denied">Izin notifikasi ditolak. Peringatan risiko tinggi tidak akan muncul sebagai notifikasi.</string>
+</resources>

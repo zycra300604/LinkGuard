@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="230dp"
+    android:viewportWidth="360"
+    android:viewportHeight="230">
+    <!-- pita diagonal -->
+    <path
+        android:fillColor="#0FFFFFFF"
+        android:pathData="M200,0L270,0L150,230L80,230Z" />
+    <!-- cincin -->
+    <path
+        android:pathData="M220,60a90,90 0 1,0 180,0a90,90 0 1,0 -180,0z"
+        android:strokeWidth="14"
+        android:strokeColor="#1FFFFFFF" />
+    <!-- titik cyan -->
+    <path
+        android:fillColor="#6619C6E6"
+        android:pathData="M232,175a18,18 0 1,0 36,0a18,18 0 1,0 -36,0z" />
+</vector>

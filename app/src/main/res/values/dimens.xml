@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Header -->
+    <dimen name="header_height">230dp</dimen>
+    <dimen name="header_corner">36dp</dimen>
+    <dimen name="header_corner_big">72dp</dimen>
+    <dimen name="header_corner_small">16dp</dimen>
+    <dimen name="logo_size">56dp</dimen>
+    <dimen name="logo_corner">16dp</dimen>
+    <dimen name="logo_stroke">1dp</dimen>
+    <dimen name="logo_icon_size">30dp</dimen>
+    <dimen name="logo_margin_top">56dp</dimen>
+    <dimen name="spacing_title_top">16dp</dimen>
+    <dimen name="text_app_title">30sp</dimen>
+
+    <!-- Kartu -->
+    <dimen name="card_corner">28dp</dimen>
+    <dimen name="card_elevation">8dp</dimen>
+    <dimen name="card_margin_horizontal">20dp</dimen>
+    <dimen name="card_margin_top">-40dp</dimen>
+    <dimen name="card_padding">24dp</dimen>
+    <dimen name="card_max_width">480dp</dimen>
+    <dimen name="card_margin_bottom">24dp</dimen>
+
+    <!-- Teks -->
+    <dimen name="text_card_title">22sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_button">15sp</dimen>
+    <dimen name="text_footer">14sp</dimen>
+
+    <!-- Spasi & kontrol -->
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="min_touch">48dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_corner">12dp</dimen>
+    <dimen name="button_icon_padding">8dp</dimen>
+    <dimen name="input_corner">16dp</dimen>
+    <dimen name="stroke_width">1dp</dimen>
+    <dimen name="stroke_width_focus">2dp</dimen>
+    <dimen name="progress_size">32dp</dimen>
+    <dimen name="sheet_padding">24dp</dimen>
+</resources>
