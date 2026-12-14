@@ -73,6 +73,17 @@
     <string name="app_info_text">LinkGuard v1.0.0\nAplikasi Analisis Risiko Tautan Mencurigakan Berbasis Android.</string>
     <string name="btn_logout">KELUAR (LOGOUT)</string>
     <string name="profile_account_settings">Pengaturan Akun</string>
+    <string name="profile_edit_photo">Ubah foto profil</string>
+    <string name="profile_photo_view">Lihat Foto Profil</string>
+    <string name="profile_photo_take">Ambil Foto (Kamera)</string>
+    <string name="profile_photo_gallery">Pilih dari Galeri</string>
+    <string name="profile_photo_remove">Hapus Foto Profil</string>
+    <string name="btn_close">TUTUP</string>
+    <string name="profile_photo_updated">Foto profil berhasil diperbarui.</string>
+    <string name="profile_photo_removed">Foto profil berhasil dihapus.</string>
+    <string name="error_camera_permission">Izin kamera diperlukan untuk mengambil foto.</string>
+    <string name="error_camera_failed">Gagal membuka kamera.</string>
+    <string name="error_photo_failed">Gagal memproses foto profil.</string>
     <string name="profile_edit_name">Edit nama pengguna</string>
     <string name="profile_change_email">Ganti alamat email</string>
     <string name="profile_change_password">Ganti kata sandi</string>

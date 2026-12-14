@@ -1,24 +1,33 @@
 package com.example.linkguard.ui.profile
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.linkguard.R
 import com.example.linkguard.databinding.FragmentProfileBinding
 import com.example.linkguard.ui.auth.LoginActivity
+import com.example.linkguard.utils.ProfilePhotoManager
 import com.example.linkguard.utils.Resource
 import com.example.linkguard.viewmodel.AuthViewModel
 import com.example.linkguard.viewmodel.ViewModelFactory
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import java.io.File
 
 class ProfileFragment : Fragment() {
     private var _binding: FragmentProfileBinding? = null
@@ -26,6 +35,27 @@ class ProfileFragment : Fragment() {
     private val authViewModel: AuthViewModel by viewModels { ViewModelFactory(requireContext()) }
     private var displayedName = ""
     private var successMessageRes = R.string.profile_name_updated
+    private var cameraImageUri: Uri? = null
+
+    private val galleryLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri?.let { saveAndDisplayProfilePhoto(it) }
+    }
+
+    private val cameraLauncher = registerForActivityResult(ActivityResultContracts.TakePicture()) { success: Boolean ->
+        if (success) {
+            cameraImageUri?.let { uri -> saveAndDisplayProfilePhoto(uri) }
+        }
+    }
+
+    private val requestCameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted: Boolean ->
+        if (isGranted) {
+            launchCamera()
+        } else {
+            Toast.makeText(requireContext(), R.string.error_camera_permission, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
@@ -47,6 +77,9 @@ class ProfileFragment : Fragment() {
     fun openLogoutDialog() { binding.btnLogout.performClick() }
 
     private fun setupListeners() {
+        binding.ivProfilePhoto.setOnClickListener { showPhotoOptionsDialog() }
+        binding.btnEditPhotoBadge.setOnClickListener { showPhotoOptionsDialog() }
+        binding.btnEditPhoto.setOnClickListener { showPhotoOptionsDialog() }
         binding.btnEditName.setOnClickListener { showEditNameDialog() }
         binding.btnChangeEmail.setOnClickListener { showChangeEmailDialog() }
         binding.btnChangePassword.setOnClickListener { showChangePasswordDialog() }
@@ -73,6 +106,7 @@ class ProfileFragment : Fragment() {
                 binding.tvProfileName.text = user.name
                 binding.tvProfileEmail.text = user.email
             }
+            loadProfilePhoto()
         }
         authViewModel.profileAction.observe(viewLifecycleOwner) { result ->
             when (result) {
@@ -91,7 +125,166 @@ class ProfileFragment : Fragment() {
         }
     }
 
+    private fun getUserId(): String {
+        val user = authViewModel.currentUser.value
+        return user?.uid?.takeIf { it.isNotBlank() }
+            ?: user?.email?.takeIf { it.isNotBlank() }
+            ?: "default_user"
+    }
+
+    private fun loadProfilePhoto() {
+        val userId = getUserId()
+        val file = ProfilePhotoManager.getProfilePhotoFile(requireContext(), userId)
+        if (file != null && file.exists()) {
+            try {
+                val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+                if (bitmap != null) {
+                    binding.ivProfilePhoto.setPadding(0, 0, 0, 0)
+                    binding.ivProfilePhoto.setImageBitmap(bitmap)
+                    binding.ivProfilePhoto.background = null
+                    return
+                }
+            } catch (_: Exception) { }
+        }
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        binding.ivProfilePhoto.setPadding(pad, pad, pad, pad)
+        binding.ivProfilePhoto.setImageResource(R.drawable.ic_profile_cyber)
+        binding.ivProfilePhoto.setBackgroundResource(R.drawable.avatar_gradient)
+    }
+
+    private fun showPhotoOptionsDialog() {
+        val userId = getUserId()
+        val hasPhoto = ProfilePhotoManager.hasProfilePhoto(requireContext(), userId)
+
+        val options = if (hasPhoto) {
+            arrayOf(
+                getString(R.string.profile_photo_view),
+                getString(R.string.profile_photo_take),
+                getString(R.string.profile_photo_gallery),
+                getString(R.string.profile_photo_remove)
+            )
+        } else {
+            arrayOf(
+                getString(R.string.profile_photo_take),
+                getString(R.string.profile_photo_gallery)
+            )
+        }
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.profile_edit_photo)
+            .setItems(options) { dialog, which ->
+                if (hasPhoto) {
+                    when (which) {
+                        0 -> showViewPhotoDialog()
+                        1 -> checkAndLaunchCamera()
+                        2 -> galleryLauncher.launch("image/*")
+                        3 -> {
+                            if (ProfilePhotoManager.deleteProfilePhoto(requireContext(), userId)) {
+                                loadProfilePhoto()
+                                Toast.makeText(requireContext(), R.string.profile_photo_removed, Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }
+                } else {
+                    when (which) {
+                        0 -> checkAndLaunchCamera()
+                        1 -> galleryLauncher.launch("image/*")
+                    }
+                }
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.btn_cancel, null)
+            .show()
+    }
+
+    private fun showViewPhotoDialog() {
+        val userId = getUserId()
+        val file = ProfilePhotoManager.getProfilePhotoFile(requireContext(), userId)
+
+        val imageView = com.google.android.material.imageview.ShapeableImageView(requireContext()).apply {
+            val size = (260 * resources.displayMetrics.density).toInt()
+            layoutParams = LinearLayout.LayoutParams(size, size)
+            scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+            shapeAppearanceModel = shapeAppearanceModel.toBuilder()
+                .setAllCornerSizes(32f * resources.displayMetrics.density)
+                .build()
+            if (file != null && file.exists()) {
+                try {
+                    val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+                    if (bitmap != null) {
+                        setImageBitmap(bitmap)
+                        setPadding(0, 0, 0, 0)
+                    } else {
+                        setDefaultAvatar(this)
+                    }
+                } catch (_: Exception) {
+                    setDefaultAvatar(this)
+                }
+            } else {
+                setDefaultAvatar(this)
+            }
+        }
+
+        val container = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            val pad = (20 * resources.displayMetrics.density).toInt()
+            setPadding(pad, pad, pad, pad)
+            addView(imageView)
+        }
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.profile_photo_view)
+            .setView(container)
+            .setPositiveButton(R.string.btn_close, null)
+            .show()
+    }
+
+    private fun setDefaultAvatar(imageView: com.google.android.material.imageview.ShapeableImageView) {
+        val pad = (40 * resources.displayMetrics.density).toInt()
+        imageView.setPadding(pad, pad, pad, pad)
+        imageView.setImageResource(R.drawable.ic_profile_cyber)
+        imageView.setBackgroundResource(R.drawable.avatar_gradient)
+    }
+
+    private fun checkAndLaunchCamera() {
+        if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            launchCamera()
+        } else {
+            requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun launchCamera() {
+        try {
+            val tempFile = File(requireContext().cacheDir, "temp_camera_photo.jpg")
+            if (tempFile.exists()) tempFile.delete()
+            tempFile.createNewFile()
+            val uri = FileProvider.getUriForFile(
+                requireContext(),
+                "${requireContext().packageName}.fileprovider",
+                tempFile
+            )
+            cameraImageUri = uri
+            cameraLauncher.launch(uri)
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), R.string.error_camera_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun saveAndDisplayProfilePhoto(uri: Uri) {
+        val userId = getUserId()
+        val success = ProfilePhotoManager.saveProfilePhoto(requireContext(), userId, uri)
+        if (success) {
+            loadProfilePhoto()
+            Toast.makeText(requireContext(), R.string.profile_photo_updated, Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(requireContext(), R.string.error_photo_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun setActionsEnabled(enabled: Boolean) {
+        binding.btnEditPhoto.isEnabled = enabled
         binding.btnEditName.isEnabled = enabled
         binding.btnChangeEmail.isEnabled = enabled
         binding.btnChangePassword.isEnabled = enabled
